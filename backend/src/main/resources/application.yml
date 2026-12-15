@@ -1,0 +1,37 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: growtogether-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/growtogether?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+growtogether:
+  jwt:
+    secret: ${JWT_SECRET:R3Jvd1RvZ2V0aGVyU3VwZXJTZWNyZXRKV1RLZXlGb3JQcm9kdWN0aW9uMjAyNkdyb3dBSQ==}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  upload:
+    dir: ${UPLOAD_DIR:uploads}
+  ai:
+    service-url: ${AI_SERVICE_URL:http://localhost:8000}
+    gemini-api-key: ${GEMINI_API_KEY:}
+    openai-api-key: ${OPENAI_API_KEY:}
+    request-timeout-ms: 12000
